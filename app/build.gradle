@@ -4,6 +4,12 @@ plugins {
     id 'io.objectbox'
 }
 
+// Las notificaciones push necesitan app/google-services.json (se descarga del proyecto de Firebase).
+// Sin ese fichero la app compila igual, pero sin notificaciones
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
 android {
     namespace 'es.unavarra.tlm.examen'
     compileSdk {
@@ -18,6 +24,9 @@ android {
         targetSdk 36
         versionCode 1
         versionName "1.0"
+
+        // Esquema al que vuelve el navegador tras el login con AppAuth
+        manifestPlaceholders = [appAuthRedirectScheme: 'examen']
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -45,6 +54,9 @@ dependencies {
     implementation libs.material
     implementation libs.asynchttpclient
     implementation libs.gson
+    implementation libs.appauth
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.messaging
     testImplementation libs.junit
     androidTestImplementation libs.espresso.core
     androidTestImplementation libs.ext.junit
