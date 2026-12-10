@@ -32,8 +32,8 @@ public class MainActivity extends AppCompatActivity {
         resultado.setText(body);
     }
 
-    public void mostrarError(int httpCode) {
+    public void mostrarError(int httpCode, String detalle, String body) {
         TextView resultado = (TextView) findViewById(R.id.txt_resultado);
-        resultado.setText(getString(R.string.error_http, httpCode));
+        resultado.setText(getString(R.string.error_http, httpCode, detalle, body));
     }
 }
