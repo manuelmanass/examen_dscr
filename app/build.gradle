@@ -1,29 +1,51 @@
 plugins {
-    id 'com.android.application'
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.android.legacy.kapt)
+    id 'io.objectbox'
 }
 
 android {
-    namespace = 'es.unavarra.tlm.examen'
-    compileSdk = 36
-
-    defaultConfig {
-        applicationId = "es.unavarra.tlm.examen"
-        minSdk = 30
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+    namespace 'es.unavarra.tlm.examen'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
     }
 
+    defaultConfig {
+        applicationId "es.unavarra.tlm.examen"
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            optimization {
+                enable false
+            }
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'com.google.android.material:material:1.12.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
-    implementation 'com.codepath.libraries:asynchttpclient:2.2.0'
-    implementation 'com.google.code.gson:gson:2.13.2'
+    implementation libs.activity.ktx
+    implementation libs.appcompat
+    implementation libs.constraintlayout
+    implementation libs.material
+    implementation libs.asynchttpclient
+    implementation libs.gson
+    testImplementation libs.junit
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.ext.junit
 }
