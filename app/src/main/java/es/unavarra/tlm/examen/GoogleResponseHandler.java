@@ -24,6 +24,7 @@ public class GoogleResponseHandler extends TextHttpResponseHandler {
     @Override
     public void onFailure(int httpCode, @Nullable Headers headers, String body, Throwable throwable) {
         Log.e("Google", "Error HTTP " + httpCode + ": " + body, throwable);
-        activity.mostrarError(httpCode);
+        String detalle = (throwable != null) ? throwable.toString() : "";
+        activity.mostrarError(httpCode, detalle, body);
     }
 }
