@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Examen DSCR</string>
     <string name="hola">Hola DSCR: el flujo funciona</string>
+    <string name="boton_google">GET a google.es</string>
+    <string name="cargando">Cargando…</string>
+    <string name="error_http">Error en la petición (código %1$d)</string>
 </resources>
